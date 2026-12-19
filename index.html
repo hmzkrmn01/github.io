@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0f5132">
+  <meta name="description" content="Namaz vakitleri, namaz nasıl kılınır öğreticisi, rekat sayıları, dualar ve günlük ayet.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Namaz Vakti">
+  <meta name="format-detection" content="telephone=no">
+  <title>Namaz Vakti — Vakitler, Namaz Rehberi ve Günün Ayeti</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="./icons/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="./css/styles.css">
+  <script async data-adsense="1" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4588252957133920" crossorigin="anonymous"></script>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17.5 6.5a7 7 0 1 0 0 11 8.5 8.5 0 0 1 0-11z"/>
+            <path d="M19 10.5l.7 1.6 1.6.7-1.6.7-.7 1.6-.7-1.6-1.6-.7 1.6-.7z" fill="currentColor" stroke="none"/>
+          </svg>
+        </span>
+        <div>
+          <div class="brand-name">Namaz Vakti</div>
+          <div class="brand-sub">Vakitler · Rehber · Günün Ayeti</div>
+        </div>
+      </div>
+      <nav class="topnav" id="topnav" aria-label="Ana menü">
+        <button type="button" data-view="times" class="active">Vakitler</button>
+        <button type="button" data-view="imsak" class="ramazan-tab hidden">İmsak</button>
+        <button type="button" data-view="guide">Öğretici</button>
+        <button type="button" data-view="verse">Günün Ayeti</button>
+        <button type="button" data-view="settings">Ayarlar</button>
+      </nav>
+      <button type="button" class="loc-pill" id="locBtn" title="Konumu değiştir">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/>
+        </svg>
+        <span id="locName">İstanbul</span>
+      </button>
+    </header>
+
+    <main class="content">
+      <!-- ================= VAKİTLER ================= -->
+      <section id="view-times" class="view active" aria-label="Namaz vakitleri">
+        <div class="hero card">
+          <div class="hero-top">
+            <div class="hero-date" id="heroDate">—</div>
+            <div class="hero-city">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/>
+              </svg>
+              <span id="heroCity">İstanbul</span>
+            </div>
+          </div>
+          <div class="hero-next-label" id="heroNextLabel">Sıradaki vakit</div>
+          <div class="hero-next-row">
+            <div class="hero-next-left">
+              <div class="hero-next-name" id="nextName">—</div>
+              <div class="hero-next-time" id="nextTime">--:--</div>
+            </div>
+            <div class="hero-count">
+              <div class="count-label">Kalan süre</div>
+              <div class="count-value" id="countdown">00:00:00</div>
+            </div>
+          </div>
+          <div class="progress" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
+          <div class="hero-foot">
+            <span id="prevLabel">—</span>
+            <span id="heroNote">Diyanet yöntemi</span>
+          </div>
+        </div>
+
+        <div class="section-head">
+          <h2>Bugünün Vakitleri</h2>
+          <span class="hint" id="methodHint">Türkiye saati</span>
+        </div>
+        <div class="prayer-list card" id="prayerList"></div>
+
+        <div class="verse-mini card" id="verseMini"></div>
+
+        <div class="card cal-card">
+          <div class="cal-head">
+            <h2>Aylık Vakit Tablosu</h2>
+            <button type="button" class="btn ghost" id="calToggle">Tabloyu Göster</button>
+          </div>
+          <div class="cal-nav hidden" id="calNav">
+            <button type="button" class="btn ghost" id="calPrev" aria-label="Önceki ay">‹</button>
+            <span id="calMonthLabel"></span>
+            <button type="button" class="btn ghost" id="calNext" aria-label="Sonraki ay">›</button>
+          </div>
+          <p class="scroll-hint hidden" id="calHint">Yana kaydırarak tüm günleri görebilirsiniz →</p>
+          <div id="calWrap" class="cal-wrap hidden"></div>
+        </div>
+
+        <div class="ad-slot" data-slot="homeBottom"></div>
+      </section>
+
+      <!-- ================= İMSAK / RAMAZAN ================= -->
+      <section id="view-imsak" class="view" aria-label="Ramazan imsakiyesi">
+        <div class="page-head">
+          <h1>Ramazan İmsakiyesi</h1>
+          <p>Ramazan ayı boyunca imsak (sahur) ve iftar vakitleri, geri sayım ve aylık imsakiye. Bu sekme yalnızca Ramazan ayında görünür.</p>
+        </div>
+        <div class="preview-note hidden" id="ramazanPreviewNote">
+          Şu an Ramazan ayında değilsiniz. Bu sayfa önizleme modunda yaklaşan Ramazan ayını gösteriyor.
+        </div>
+
+        <div class="hero card">
+          <div class="hero-top">
+            <div class="hero-date" id="imsakHeroDate">—</div>
+            <div class="hero-city">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/>
+              </svg>
+              <span id="imsakHeroCity">İstanbul</span>
+            </div>
+          </div>
+          <div class="hero-next-label" id="imsakNextLabel">Sıradaki vakit</div>
+          <div class="hero-next-row">
+            <div class="hero-next-left">
+              <div class="hero-next-name" id="imsakNextName">—</div>
+              <div class="hero-next-time" id="imsakNextTime">--:--</div>
+            </div>
+            <div class="hero-count">
+              <div class="count-label">Kalan süre</div>
+              <div class="count-value" id="imsakCountdown">00:00:00</div>
+            </div>
+          </div>
+          <div class="progress" aria-hidden="true"><div class="progress-fill" id="imsakProgress"></div></div>
+          <div class="hero-foot">
+            <span id="imsakPrevLabel">—</span>
+            <span id="imsakHeroNote">Ramazan ayı</span>
+          </div>
+        </div>
+
+        <div class="ramazan-stats">
+          <div class="card stat-card">
+            <div class="stat-label">İmsak (Sahur)</div>
+            <div class="stat-time" id="imsakTodayFajr">--:--</div>
+            <div class="stat-sub">Sahur yemeği bu vakitten önce bitirilir, oruç bu vakitte başlar.</div>
+          </div>
+          <div class="card stat-card">
+            <div class="stat-label">İftar (Akşam)</div>
+            <div class="stat-time" id="imsakTodayIftar">--:--</div>
+            <div class="stat-sub">Akşam ezanıyla oruç açılır.</div>
+          </div>
+        </div>
+
+        <div class="card cal-card">
+          <div class="cal-head">
+            <div>
+              <h2>Ramazan İmsakiyesi</h2>
+              <div class="hint" id="imsakTableSub"></div>
+            </div>
+          </div>
+          <p class="scroll-hint">Yana kaydırarak tüm sütunları görebilirsiniz →</p>
+          <div id="imsakTable" class="cal-wrap ramazan-table-wrap"></div>
+        </div>
+
+        <div class="card dua-card">
+          <div class="dua-head">
+            <div class="dua-name">İftar Duası</div>
+            <div class="dua-when">Orucu açarken okunur.</div>
+          </div>
+          <div class="dua-arabic" dir="rtl" lang="ar">اللَّهُمَّ لَكَ صُمْتُ وَبِكَ آمَنْتُ وَعَلَيْكَ تَوَكَّلْتُ وَعَلَىٰ رِزْقِكَ أَفْطَرْتُ</div>
+          <div class="dua-row"><b>Okunuşu:</b> <span class="dua-okunus">Allâhümme leke sumtü ve bike âmentü ve aleyke tevekkeltü ve alâ rızkıke eftartü.</span></div>
+          <div class="dua-row"><b>Anlamı:</b> <span class="dua-anlam">Allah'ım! Senin için oruç tuttum, sana inandım, sana güvendim ve senin verdiğin rızıkla orucumu açtım.</span></div>
+        </div>
+
+        <div class="card guide-card">
+          <h2>Sahur ve İmsak Hakkında</h2>
+          <ul class="note-list">
+            <li>İmsak vakti, sabah namazı vaktinin başladığı ve sahurun sona erdiği vakittir. Sahur yemeği imsak vaktinden önce bitirilmelidir.</li>
+            <li>İftar vakti, akşam namazı vaktidir (güneş battığı andır). Akşam ezanıyla oruç açılır.</li>
+            <li>Ramazan ayı hicri takvime göre belirlenir. Aşağıdaki imsakiye seçtiğiniz şehre göre hesaplanır; resmî Diyanet takvimiyle birkaç dakika fark olabilir.</li>
+          </ul>
+        </div>
+
+        <div class="ad-slot" data-slot="imsakInline"></div>
+      </section>
+
+      <!-- ================= ÖĞRETİCİ ================= -->
+      <section id="view-guide" class="view" aria-label="Namaz öğretici">
+        <div class="page-head">
+          <h1>Namaz Öğretici</h1>
+          <p>Namaz nasıl kılınır, kaç rekattır, abdest nasıl alınır ve hangi dualar okunur? Adım adım öğrenin.</p>
+        </div>
+        <div class="chips" id="guideChips" role="tablist"></div>
+        <div id="guideContent" class="guide-content"></div>
+        <div class="ad-slot" data-slot="guideInline"></div>
+      </section>
+
+      <!-- ================= GÜNÜN AYETİ ================= -->
+      <section id="view-verse" class="view" aria-label="Günün ayeti">
+        <div class="page-head">
+          <h1>Günün Ayeti</h1>
+          <p>Her gün yeni bir ayet. Bildirimi açarak ayeti her gün belirlediğiniz saatte alabilirsiniz.</p>
+        </div>
+        <div class="card verse-card">
+          <div class="verse-head">
+            <span class="verse-badge" id="verseBadge">Bugünün Ayeti</span>
+            <span class="verse-ref" id="verseRef"></span>
+          </div>
+          <div class="verse-arabic" id="verseArabic" dir="rtl" lang="ar"></div>
+          <div class="verse-meal" id="verseMeal"></div>
+          <div class="verse-actions">
+            <button type="button" class="btn ghost" id="versePrev">‹ Önceki</button>
+            <button type="button" class="btn ghost" id="verseToday">Bugünün Ayeti</button>
+            <button type="button" class="btn ghost" id="verseNext">Sonraki ›</button>
+            <button type="button" class="btn primary" id="verseShare">Paylaş</button>
+          </div>
+        </div>
+        <div class="card notify-panel" data-notify-panel></div>
+        <div class="ad-slot" data-slot="verseInline"></div>
+      </section>
+
+      <!-- ================= AYARLAR ================= -->
+      <section id="view-settings" class="view" aria-label="Ayarlar">
+        <div class="page-head">
+          <h1>Ayarlar</h1>
+          <p>Konum, hesaplama yöntemi ve günlük ayet bildirimi ayarları.</p>
+        </div>
+
+        <div class="card">
+          <h2>Konum</h2>
+          <div class="settings-row">
+            <div>
+              <div class="row-title" id="setCityName">İstanbul</div>
+              <div class="row-sub">Vakitler seçilen şehre göre hesaplanır.</div>
+            </div>
+            <button type="button" class="btn" id="changeCityBtn">Şehir Değiştir</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Hesaplama Yöntemi</h2>
+          <select id="methodSelect" class="select" aria-label="Hesaplama yöntemi"></select>
+          <p class="note">Varsayılan yöntem Diyanet İşleri Başkanlığı'nın kullandığı açılara (imsak 18°, yatsı 17°) göre hesaplar. Resmî vakitlerle birkaç dakika fark olabilir. Vakitler Türkiye saatine (UTC+3) göre gösterilir.</p>
+        </div>
+
+        <div class="card notify-panel" data-prayer-panel></div>
+
+        <div class="card notify-panel" data-notify-panel></div>
+
+        <div class="card">
+          <h2>Bildirimler Hakkında</h2>
+          <p class="note">Günlük ayet bildirimi, tarayıcının bildirim izniyle çalışır. Uygulamayı telefonunuzun ana ekranına eklediğinizde (PWA) arka plan bildirimleri daha düzenli çalışır. Bildirimler tamamen ücretsizdir.</p>
+        </div>
+
+        <div class="card about-card">
+          <h2>Namaz Vakti</h2>
+          <p class="note">Vakitler astronomik hesaplama ile bulunur, resmî bir kurumun yayını değildir. Öğretici içerik bilgilendirme amaçlıdır. Fıkhî konularda bulunduğunuz yerin müftülüğüne danışabilirsiniz.</p>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottomnav" id="bottomnav" aria-label="Alt menü">
+      <button type="button" data-view="times" class="active">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <span>Vakitler</span>
+      </button>
+      <button type="button" data-view="imsak" class="ramazan-tab-bottom" disabled aria-disabled="true" title="Ramazan ayında aktif olur">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 13.5A8 8 0 1 1 10.5 4.5a6.5 6.5 0 0 0 9 9z"/><path d="M17.5 5.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z" fill="currentColor" stroke="none"/></svg>
+        <span>İmsak</span>
+      </button>
+      <button type="button" data-view="guide">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M9 7h7M9 11h7"/></svg>
+        <span>Öğretici</span>
+      </button>
+      <button type="button" data-view="verse">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H11v18H4.5A2.5 2.5 0 0 1 2 18.5z"/><path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H13v18h6.5a2.5 2.5 0 0 0 2.5-2.5z"/></svg>
+        <span>Ayet</span>
+      </button>
+      <button type="button" data-view="settings">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+        <span>Ayarlar</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ================= ŞEHİR SEÇİM MODALI ================= -->
+  <div class="modal hidden" id="cityModal" role="dialog" aria-modal="true" aria-labelledby="cityModalTitle">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h2 id="cityModalTitle">Şehir Seç</h2>
+        <button type="button" class="icon-btn" id="cityClose" aria-label="Kapat">✕</button>
+      </div>
+      <div class="modal-search">
+        <input type="text" id="citySearch" placeholder="Şehir ara... (ör. Ankara)" autocomplete="off">
+        <button type="button" class="btn" id="geoBtn">Konumumu Kullan</button>
+      </div>
+      <div class="city-list" id="cityList"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="./vendor/adhan.min.js"></script>
+  <script src="./js/config.js"></script>
+  <script src="./js/data/cities.js"></script>
+  <script src="./js/data/verses.js"></script>
+  <script src="./js/data/guide.js"></script>
+  <script src="./js/prayer.js"></script>
+  <script src="./js/notify.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
